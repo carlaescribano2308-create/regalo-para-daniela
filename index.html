@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17253a">
+<title>Para mi bb, Daniela ❤️</title>
+<style>
+:root{--night:#101b2c;--night2:#1d3046;--cream:#fff8ef;--pink:#f5b8c9;--gold:#f6d995;--muted:#d9dce6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--cream);font-family:Georgia,'Times New Roman',serif;line-height:1.6;overflow-x:hidden}
+button{font:inherit;cursor:pointer}
+a{color:inherit}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+.flake{position:absolute;top:-20px;color:#fff;opacity:.85;animation:fall linear infinite;text-shadow:0 0 8px #fff}
+@keyframes fall{to{transform:translateY(110vh) translateX(35px) rotate(360deg)}}
+.lights{height:42px;display:flex;justify-content:space-around;align-items:flex-start;padding:0 8px;position:relative;z-index:2}
+.lights:before{content:"";position:absolute;top:8px;left:-2%;width:104%;height:20px;border-top:2px solid #d5c7a6;border-radius:50%}
+.bulb{width:10px;height:17px;border-radius:50% 50% 45% 45%;margin-top:9px;position:relative;box-shadow:0 0 13px currentColor;animation:twinkle 1.8s infinite alternate}
+.bulb:nth-child(4n+1){color:#ffb7c8;background:#ffb7c8}.bulb:nth-child(4n+2){color:#ffe49b;background:#ffe49b;animation-delay:.4s}.bulb:nth-child(4n+3){color:#b9e8d0;background:#b9e8d0;animation-delay:.8s}.bulb:nth-child(4n){color:#b8d7ff;background:#b8d7ff;animation-delay:1.2s}
+@keyframes twinkle{from{opacity:.55}to{opacity:1;filter:brightness(1.5)}}
+.hero{min-height:90vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:35px 20px 70px;background:radial-gradient(ellipse at 50% 35%,#344b63 0,#1b2c43 42%,#101b2c 78%)}
+.eyebrow{letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font:12px Arial,sans-serif}
+h1{font-size:clamp(42px,9vw,82px);font-weight:normal;line-height:1.05;margin:18px 0;color:#fff2e8;text-shadow:0 0 24px #f4c8d6}
+h1 span{display:block;color:var(--pink);font-style:italic}
+.hero p{max-width:570px;color:#e5e6ed;font-size:18px}
+.primary,.soft{border:0;border-radius:999px;padding:13px 23px;background:linear-gradient(120deg,#f3b4c7,#f6d995);color:#293247;font-weight:bold;box-shadow:0 8px 25px #0004;transition:.2s}
+.primary:hover,.soft:hover{transform:translateY(-2px)}
+.scroll{margin-top:42px;color:#c9d1df;font:12px Arial,sans-serif;letter-spacing:.15em}
+section{padding:76px 20px;position:relative}
+.section-inner{width:min(920px,100%);margin:auto}
+.kicker{text-align:center;color:var(--gold);font:12px Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase}
+h2{text-align:center;font-size:clamp(30px,5vw,47px);font-weight:normal;margin:8px 0 12px}
+.intro{text-align:center;color:#d9dce6;max-width:650px;margin:0 auto 34px}
+.card{background:#ffffff0b;border:1px solid #ffffff20;border-radius:22px;padding:clamp(20px,4vw,36px);box-shadow:0 18px 50px #0002}
+.letter{max-width:700px;margin:auto;background:#fff8ef;color:#394052;border-radius:5px;padding:clamp(25px,6vw,52px);box-shadow:0 15px 40px #0004;position:relative}
+.letter:before{content:"";position:absolute;inset:10px;border:1px solid #d8c6b7;pointer-events:none}
+.letter h3{text-align:center;font-weight:normal;font-size:28px;color:#a85e78;margin:0 0 22px}
+.letter p{position:relative;font-size:17px}
+.sign{text-align:right;font-style:italic;color:#a85e78;font-size:22px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.photo{min-height:210px;border-radius:15px;overflow:hidden;background:linear-gradient(145deg,#34485f,#1a293e);border:1px solid #ffffff25;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;color:#e8dce2}
+.photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.photo .placeholder{font:13px Arial,sans-serif;z-index:1}
+.photo:has(img:not([src=""])){color:transparent}
+.photo img:not([src=""]){z-index:2}
+.reasons{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.reason{border:1px solid #ffffff20;background:#ffffff0b;border-radius:14px;padding:15px 16px;display:flex;gap:12px;align-items:flex-start;min-height:72px}
+.reason b{color:var(--pink);font-size:20px;line-height:1.2}
+.reason span{color:#f5edf0}
+.counter{text-align:center;padding:28px 15px}
+.days{font-size:clamp(55px,12vw,92px);color:var(--gold);line-height:1;font-weight:normal}
+.counter small{display:block;color:#d9dce6;font:13px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin-top:12px}
+.cities{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;margin:25px 0}
+.city{border:1px solid #ffffff2a;border-radius:18px;padding:20px 28px;min-width:170px;text-align:center;background:#ffffff0a}
+.city strong{display:block;font-size:23px;color:var(--pink);font-weight:normal}
+.route{font-size:30px;color:var(--gold)}
+.kiss-area{text-align:center}
+.kiss{font-size:64px;border:0;background:transparent;transition:transform .2s}
+.kiss:active{transform:scale(1.35)}
+#kissMessage{min-height:34px;color:var(--pink);font-size:19px}
+.secret{max-width:650px;margin:auto;text-align:center}
+.secret-box{display:none;margin-top:24px;padding:25px;border:1px solid #f6d99566;border-radius:18px;background:#ffffff0b;animation:appear .7s ease}
+.secret-box.show{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+footer{text-align:center;padding:35px 20px 55px;color:#c4cbd7;font-size:14px}
+footer .heart{color:#f5b8c9;font-size:23px}
+@media(max-width:650px){.gallery{grid-template-columns:1fr 1fr}.photo{min-height:160px}.reasons{grid-template-columns:1fr}.hero{min-height:82vh}.cities{gap:10px}.city{min-width:135px;padding:16px 14px}}
+@media(max-width:390px){.gallery{grid-template-columns:1fr}.photo{min-height:220px}}
+</style>
+</head>
+<body>
+<div class="snow" id="snow" aria-hidden="true"></div>
+<div class="lights" aria-hidden="true">
+  <i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i>
+</div>
+
+<header class="hero">
+  <div class="eyebrow">Una Navidad · Dos ciudades · Un mismo amor</div>
+  <h1>Para mi <span>bb, Daniela</span></h1>
+  <p>Aunque este año nos toque celebrar a kilómetros de distancia, quería regalarte un rinconcito hecho solo para ti.</p>
+  <button class="primary" onclick="document.getElementById('carta').scrollIntoView({behavior:'smooth'})">Tengo algo para ti ✨</button>
+  <div class="scroll">DESLIZA DESPACITO ↓</div>
+</header>
+
+<section id="carta">
+  <div class="section-inner">
+    <div class="kicker">Unas palabras para ti</div>
+    <h2>Mi carta de Navidad 💌</h2>
+    <p class="intro">No es una carta cualquiera. Es un abrazo mío convertido en palabras.</p>
+    <article class="letter">
+      <h3>Para mi bb, Daniela</h3>
+      <p>Mi bb,</p>
+      <p>Quería hacerte algo diferente esta Navidad, algo que pudieras abrir desde Madrid y que te recordara que, aunque ahora nos separen unos cuantos kilómetros, estás muy cerquita de mi corazón.</p>
+      <p>Ojalá pudiera estar ahí para darte un abrazo enorme, llenarte de besos y ver tu sonrisa en persona. Mientras llega ese momento, quería dejarte este pequeño mundo, hecho con todo mi cariño.</p>
+      <p>Gracias por formar parte de mi vida, por cada conversación, cada risa y cada momento que compartimos. Me hace ilusión todo lo que todavía nos queda por vivir.</p>
+      <p>Que nunca dudes de lo muchísimo que te quiero. La distancia separa ciudades, pero no cambia lo que siento por ti.</p>
+      <p>Feliz Navidad, mi niña. Este es nuestro pequeño rincón, y siempre tendrá un lugar para ti.</p>
+      <p class="sign">Con todo mi amor,<br>Amor ❤️</p>
+    </article>
+  </div>
+</section>
+
+<section id="fotos" style="background:#ffffff06">
+  <div class="section-inner">
+    <div class="kicker">Nuestros recuerdos</div>
+    <h2>Un poquito de nosotros 📸</h2>
+    <p class="intro">Cada foto guarda un momento que me gusta llevar conmigo. Sustituye las imágenes de ejemplo por vuestras fotos.</p>
+    <div class="gallery">
+      <div class="photo"><img src="foto1.jpg" alt="Nuestro recuerdo 1" onerror="this.remove()"><span class="placeholder">Añade aquí foto1.jpg</span></div>
+      <div class="photo"><img src="foto2.jpg" alt="Nuestro recuerdo 2" onerror="this.remove()"><span class="placeholder">Añade aquí foto2.jpg</span></div>
+      <div class="photo"><img src="foto3.jpg" alt="Nuestro recuerdo 3" onerror="this.remove()"><span class="placeholder">Añade aquí foto3.jpg</span></div>
+      <div class="photo"><img src="foto4.jpg" alt="Nuestro recuerdo 4" onerror="this.remove()"><span class="placeholder">Añade aquí foto4.jpg</span></div>
+      <div class="photo"><img src="foto5.jpg" alt="Nuestro recuerdo 5" onerror="this.remove()"><span class="placeholder">Añade aquí foto5.jpg</span></div>
+      <div class="photo"><img src="foto6.jpg" alt="Nuestro recuerdo 6" onerror="this.remove()"><span class="placeholder">Añade aquí foto6.jpg</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="razones">
+  <div class="section-inner">
+    <div class="kicker">Podría escribir infinitas</div>
+    <h2>20 razones por las que te quiero 💗</h2>
+    <p class="intro">Y aun así me faltarían palabras.</p>
+    <div class="reasons" id="reasons"></div>
+  </div>
+</section>
+
+<section style="background:#ffffff06" id="contador">
+  <div class="section-inner">
+    <div class="kicker">Desde el 30 · 10 · 2026</div>
+    <h2>El tiempo contigo ❤️</h2>
+    <p class="intro">Cada día desde que empezó nuestra historia es un día que guardo con cariño.</p>
+    <div class="card counter">
+      <div class="days" id="days">—</div>
+      <small>días de nuestra historia</small>
+      <p id="sinceText" style="color:#d9dce6;margin-bottom:0">Desde el 30 de octubre de 2026</p>
+    </div>
+    <div class="cities">
+      <div class="city"><strong>Castellón</strong><span>Donde está Amor</span></div>
+      <div class="route">♡ · · · · ♡</div>
+      <div class="city"><strong>Madrid</strong><span>Donde está mi bb</span></div>
+    </div>
+    <p class="intro">Dos lugares distintos, pero siempre en el mismo equipo.</p>
+  </div>
+</section>
+
+<section id="beso">
+  <div class="section-inner kiss-area">
+    <div class="kicker">Un beso que viaja hasta Madrid</div>
+    <h2>Acércate un poquito 😘</h2>
+    <p class="intro">Pulsa el corazón para recibir un beso mío, aunque hoy no pueda dártelo en persona.</p>
+    <button class="kiss" onclick="sendKiss()" aria-label="Recibir un beso">💋</button>
+    <div id="kissMessage" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="final" style="background:radial-gradient(ellipse at center,#34445c 0,#101b2c 75%)">
+  <div class="section-inner secret">
+    <div class="kicker">Solo para ti</div>
+    <h2>Hay algo más, bb… 🎁</h2>
+    <p class="intro">He guardado una última cosita al final de este pequeño regalo.</p>
+    <button class="primary" onclick="openSecret()">Abrir mi sorpresa secreta ✨</button>
+    <div class="secret-box" id="secretBox">
+      <div style="font-size:42px">🎄❤️✨</div>
+      <h2 style="font-size:30px">Mi deseo eres tú</h2>
+      <p>Si pudiera pedir un deseo esta Navidad, sería poder acortar todos los kilómetros que nos separan y abrazarte muy fuerte.</p>
+      <p>Hasta que llegue ese día, acuérdate de esto: aquí tienes a alguien que te quiere muchísimo y que está deseando seguir escribiendo nuestra historia contigo.</p>
+      <p style="font-size:24px;color:#f5b8c9;font-style:italic">Te quiero, mi bb. — Amor</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Hecho con muchísimo amor, desde Castellón hasta Madrid.<br>
+  <span class="heart">♥</span><br>
+  Para Daniela, esta Navidad y todas las que vengan.
+</footer>
+
+<script>
+const reasons = [
+ "Porque tu sonrisa puede alegrarme el día.",
+ "Porque me encanta cómo eres.",
+ "Porque contigo puedo ser yo mismo.",
+ "Porque hasta un día normal se vuelve especial.",
+ "Porque me haces ilusión.",
+ "Porque me encanta hablar contigo.",
+ "Porque siempre encuentro una razón para pensarte.",
+ "Porque tienes una forma única de hacerme feliz.",
+ "Porque admiro muchas cosas de ti.",
+ "Porque me encanta compartir mis días contigo.",
+ "Porque incluso desde lejos consigues sentirte cerca.",
+ "Porque tus mensajes siempre me sacan una sonrisa.",
+ "Porque quiero conocer cada versión de ti.",
+ "Porque me gusta imaginar todos nuestros planes.",
+ "Porque haces que la distancia merezca la pena.",
+ "Porque eres mi persona favorita para contarle cosas.",
+ "Porque me encanta aprender cosas nuevas de ti.",
+ "Porque quiero estar también en tus días difíciles.",
+ "Porque me haces querer construir recuerdos contigo.",
+ "Porque eres tú, Daniela, y eso ya es muchísimo."
+];
+document.getElementById('reasons').innerHTML = reasons.map((r,i)=>`<div class="reason"><b>${String(i+1).padStart(2,'0')}</b><span>${r}</span></div>`).join('');
+
+const startDate = new Date(2026, 9, 30);
+function updateCounter(){
+  const now = new Date();
+  const diff = Math.floor((new Date(now.getFullYear(),now.getMonth(),now.getDate()) - startDate) / 86400000);
+  const days = document.getElementById('days');
+  const label = document.getElementById('sinceText');
+  if(diff >= 0){days.textContent = diff;label.textContent = diff === 0 ? "¡Hoy empieza nuestra historia!" : "Y seguimos sumando momentos juntos.";}
+  else {days.textContent = Math.abs(diff);label.textContent = "Faltan días para vuestro aniversario. Revisa la fecha si querías otra.";}
+}
+updateCounter();
+
+function sendKiss(){
+ const messages=["¡Muaaa! Un beso enorme para mi bb 😘","Te mando otro desde Castellón hasta Madrid 💋","Cierra los ojos… ahí va un abrazo y un beso ❤️","Este beso ha viajado solo para ti. ¡Te quiero!"];
+ document.getElementById('kissMessage').textContent=messages[Math.floor(Math.random()*messages.length)];
+}
+function openSecret(){
+ document.getElementById('secretBox').classList.add('show');
+ document.getElementById('secretBox').scrollIntoView({behavior:'smooth',block:'center'});
+}
+const snow=document.getElementById('snow');
+for(let i=0;i<42;i++){
+ const f=document.createElement('span');f.className='flake';f.textContent=Math.random()>.5?'❄':'•';
+ f.style.left=Math.random()*100+'%';f.style.fontSize=(8+Math.random()*13)+'px';
+ f.style.animationDuration=(7+Math.random()*13)+'s';f.style.animationDelay=(-Math.random()*18)+'s';
+ snow.appendChild(f);
+}
+</script>
+</body>
+</html>
