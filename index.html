@@ -104,9 +104,9 @@ body.locked{overflow:hidden}
 <div class="quiz-gate" id="quizGate" role="dialog" aria-modal="true" aria-labelledby="quizTitle">
   <div class="quiz-card" id="quizCard">
     <div class="quiz-kicker">Antes de abrir tu regalo</div>
-    <div class="quiz-title" id="quizTitle">Tres preguntitas, bb 🫣</div>
+    <div class="quiz-title" id="quizTitle">Unas preguntitas, bb 🫣</div>
     <p class="quiz-sub">Muy fáciles, lo prometo. Si las aciertas, se abre tu sorpresa.</p>
-    <div class="quiz-progress" id="quizProgress" aria-hidden="true"><span>♡</span><span>♡</span><span>♡</span></div>
+    <div class="quiz-progress" id="quizProgress" aria-hidden="true"><span>♡</span><span>♡</span><span>♡</span><span>♡</span></div>
     <p class="quiz-question" id="quizQuestion"></p>
     <div class="quiz-options" id="quizOptions"></div>
     <p class="quiz-feedback" id="quizFeedback" aria-live="polite"></p>
@@ -268,12 +268,14 @@ for(let i=0;i<42;i++){
 }
 
 const quizQuestions=[
- {q:"¿Desde qué ciudad te mando todo mi amor?",options:["Madrid","Castellón","Valencia"],correct:1},
- {q:"¿Qué día empezó nuestra historia?",options:["El 25 de diciembre","El 14 de febrero","El 30 de octubre"],correct:2},
- {q:"¿Quién es mi persona favorita?",options:["Mi vecina","No tengo","La que está leyendo esto 💗"],correct:2}
+ {q:"¿Desde qué ciudad te mando todo mi amor?",options:["Desde Madrid, ojalá 🥲","Desde Castellón","Desde la Luna 🌙"],correct:1},
+ {q:"¿Qué día empezó nuestra historia?",options:["Cuando los Reyes Magos digan 👑","El 30 de octubre","El 32 de diciembre"],correct:1},
+ {q:"¿Quién es mi persona favorita?",options:["Mi vecina","La que está leyendo esto 💗","El repartidor de pizza 🍕"],correct:1},
+ {q:"Y la última… ¿cuánto te quiero?",options:["Mucho","Muchísimo","Hasta la Luna y volver 🌙"],correct:-1,trick:true}
 ];
 const quizWrong=["Casi, bb… piensa un poquito 🫣","Uy, esa no. Tú puedes 💗","JAJAJA nooo, prueba otra vez 😘"];
 let quizStep=0;
+let quizTrickRevealed=false;
 const quizGate=document.getElementById('quizGate');
 const quizCard=document.getElementById('quizCard');
 const quizQuestion=document.getElementById('quizQuestion');
@@ -295,10 +297,25 @@ function quizRender(){
   h.classList.toggle('on',i<quizStep);
  });
 }
+function quizShake(){
+ quizCard.classList.remove('shake');void quizCard.offsetWidth;quizCard.classList.add('shake');
+}
 function quizAnswer(i){
- if(i!==quizQuestions[quizStep].correct){
+ const item=quizQuestions[quizStep];
+ if(item.trick&&!quizTrickRevealed){
+  quizTrickRevealed=true;
+  quizFeedback.textContent='JAJAJA nooo. Es muchísimo más que eso, bb 😘';
+  quizShake();
+  quizOptions.innerHTML='';
+  const b=document.createElement('button');
+  b.type='button';b.className='quiz-option';b.textContent='No se puede medir 💗';
+  b.onclick=()=>quizAnswer(0);
+  quizOptions.appendChild(b);
+  return;
+ }
+ if(!item.trick&&i!==item.correct){
   quizFeedback.textContent=quizWrong[Math.floor(Math.random()*quizWrong.length)];
-  quizCard.classList.remove('shake');void quizCard.offsetWidth;quizCard.classList.add('shake');
+  quizShake();
   return;
  }
  quizStep++;
