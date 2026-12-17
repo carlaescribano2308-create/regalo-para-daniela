@@ -91,6 +91,15 @@ body.locked{overflow:hidden}
 .quiz-done{font-size:46px;margin:6px 0 2px;animation:quizPulse 1s ease-in-out infinite alternate}
 @keyframes quizPulse{from{transform:scale(1)}to{transform:scale(1.12)}}
 @media(prefers-reduced-motion:reduce){.quiz-card.shake,.quiz-done{animation:none}.quiz-gate{transition:none}}
+
+.luffy-note{margin-top:28px;padding-top:24px;border-top:1px dashed #f6d99566;display:flex;align-items:center;justify-content:center;gap:16px;text-align:left}
+.straw-hat{width:82px;flex:0 0 auto;filter:drop-shadow(0 8px 14px #0005);animation:hatBob 2.6s ease-in-out infinite alternate}
+@keyframes hatBob{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-7px) rotate(4deg)}}
+.luffy-note p{margin:0}
+.luffy-note strong{display:block;color:var(--gold);font-size:19px;line-height:1.35}
+.luffy-note span{display:block;color:#f5b8c9;font-style:italic;margin-top:3px}
+@media(max-width:480px){.luffy-note{flex-direction:column;text-align:center;gap:8px}.straw-hat{width:72px}}
+@media(prefers-reduced-motion:reduce){.straw-hat{animation:none}}
 </style>
 <noscript><style>.quiz-gate{display:none}</style></noscript>
 </head>
@@ -205,6 +214,16 @@ body.locked{overflow:hidden}
       <p>Si pudiera pedir un deseo esta Navidad, sería poder acortar todos los kilómetros que nos separan y abrazarte muy fuerte.</p>
       <p>Hasta que llegue ese día, acuérdate de esto: aquí tienes a alguien que te quiere muchísimo y que está deseando seguir escribiendo nuestra historia contigo. Aunque el regalo no se va a quedar solo aquí... hay algo más, pero eso te lo daré en persona🫣🤫.</p>
       <p style="font-size:24px;color:#f5b8c9;font-style:italic">PD: A veces, lo mejor se hace esperar JAJAJAJ.</p>
+      <div class="luffy-note">
+        <svg class="straw-hat" viewBox="0 0 120 72" role="img" aria-label="Sombrero de paja de Luffy">
+          <ellipse cx="60" cy="48" rx="57" ry="14" fill="#e8c877" stroke="#b98a3e" stroke-width="3"/>
+          <path d="M34 46 C37 18 83 18 86 46 Q60 56 34 46 Z" fill="#f0d48a" stroke="#b98a3e" stroke-width="3"/>
+          <path d="M35 36 Q60 46 85 36 L86 46 Q60 56 34 46 Z" fill="#d94f4f"/>
+          <ellipse cx="60" cy="48" rx="57" ry="14" fill="none" stroke="#b98a3e" stroke-width="3"/>
+        </svg>
+        <p><strong>Contigo, hasta el final del Grand Line. 🏴‍☠️</strong><span>Tu nakama favorita, siempre. 💗</span></p>
+      </div>
+
     </div>
   </div>
 </section>
