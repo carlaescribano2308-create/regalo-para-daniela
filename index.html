@@ -50,10 +50,11 @@ h2{text-align:center;font-size:clamp(30px,5vw,47px);font-weight:normal;margin:8p
 .counter{text-align:center;padding:28px 15px}
 .days{font-size:clamp(55px,12vw,92px);color:var(--gold);line-height:1;font-weight:normal}
 .counter small{display:block;color:#d9dce6;font:13px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin-top:12px}
-.cities{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;margin:25px 0}
-.city{border:1px solid #ffffff2a;border-radius:18px;padding:20px 28px;min-width:170px;text-align:center;background:#ffffff0a}
-.city strong{display:block;font-size:23px;color:var(--pink);font-weight:normal}
-.route{font-size:30px;color:var(--gold)}
+.cities{display:flex;align-items:stretch;justify-content:space-between;gap:14px;flex-wrap:nowrap;margin:25px 0;width:100%}
+.city{flex:1 1 0;min-width:0;border:1px solid #ffffff2a;border-radius:18px;padding:20px 14px;text-align:center;background:#ffffff0a;display:flex;flex-direction:column;justify-content:center}
+.city strong{display:block;font-size:clamp(20px,5.5vw,23px);color:var(--pink);font-weight:normal;line-height:1.2}
+.city span{display:block;font-size:clamp(13px,3.6vw,16px);line-height:1.35;margin-top:4px}
+.route{align-self:center;flex:0 0 auto;white-space:nowrap;font-size:clamp(17px,5vw,30px);letter-spacing:.08em;color:var(--gold)}
 .kiss-area{text-align:center}
 .kiss{font-size:64px;border:0;background:transparent;transition:transform .2s}
 .kiss:active{transform:scale(1.35)}
@@ -64,7 +65,7 @@ h2{text-align:center;font-size:clamp(30px,5vw,47px);font-weight:normal;margin:8p
 @keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 footer{text-align:center;padding:35px 20px 55px;color:#c4cbd7;font-size:14px}
 footer .heart{color:#f5b8c9;font-size:23px}
-@media(max-width:650px){.gallery{grid-template-columns:1fr 1fr;gap:10px}.reasons{grid-template-columns:1fr}.hero{min-height:82vh}.cities{gap:10px}.city{min-width:135px;padding:16px 14px}}
+@media(max-width:650px){.gallery{grid-template-columns:1fr 1fr;gap:10px}.reasons{grid-template-columns:1fr}.hero{min-height:82vh}.cities{gap:8px}.city{padding:16px 7px}}
 @media(max-width:390px){.gallery{grid-template-columns:1fr}}
 </style>
 </head>
