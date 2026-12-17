@@ -343,9 +343,16 @@ function updateCounter(){
 }
 updateCounter();
 
+let kissCount=0;
 function sendKiss(){
+ kissCount++;
+ const kissMessage=document.getElementById('kissMessage');
+ if(kissCount===1){
+  kissMessage.innerHTML='¿ME ESTÁS PONIENDO LOS CUERNOS CON EL MÓVIL? 😨<br>Es broma, presiona más veces para ver la magia';
+  return;
+ }
  const messages=["¡Muaaa! Un beso enorme para mi bb 😘","Te mando otro desde Castellón hasta Madrid 💋","Cierra los ojos… ahí va un abrazo y un beso ❤️","Este beso ha viajado solo para ti. ¡Te quiero!"];
- document.getElementById('kissMessage').textContent=messages[Math.floor(Math.random()*messages.length)];
+ kissMessage.textContent=messages[Math.floor(Math.random()*messages.length)];
 }
 function openSecret(){
  document.getElementById('secretBox').classList.add('show');
