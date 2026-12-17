@@ -53,8 +53,11 @@ h2{text-align:center;font-size:clamp(30px,5vw,47px);font-weight:normal;margin:8p
 .cities{display:flex;align-items:stretch;justify-content:space-between;gap:14px;flex-wrap:nowrap;margin:25px 0;width:100%}
 .city{flex:1 1 0;min-width:0;border:1px solid #ffffff2a;border-radius:18px;padding:20px 14px;text-align:center;background:#ffffff0a;display:flex;flex-direction:column;justify-content:center}
 .city strong{display:block;font-size:clamp(18px,5vw,23px);color:var(--pink);font-weight:normal;line-height:1.2}
-.city span{display:block;font-size:clamp(13px,3.6vw,16px);line-height:1.35;margin-top:4px}
-.route{align-self:center;flex:0 0 auto;white-space:nowrap;font-size:clamp(15px,4.5vw,30px);letter-spacing:.04em;color:var(--gold)}
+.city span{display:block;font-size:clamp(14px,3.8vw,17px);font-style:italic;color:#fff0f4;line-height:1.35;margin-top:5px}
+.route{position:relative;align-self:center;flex:0 0 auto;white-space:nowrap;font-size:clamp(15px,4.5vw,30px);letter-spacing:.04em;color:var(--gold)}
+.travel-heart{position:absolute;top:-19px;left:6%;font-size:13px;color:var(--pink);text-shadow:0 0 10px #f5b8c9;animation:travelHeart 3.2s ease-in-out infinite alternate}
+@keyframes travelHeart{from{left:6%;transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.18)}to{left:82%;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.travel-heart{animation:none;left:44%}}
 .kiss-area{text-align:center}
 .kiss{font-size:64px;border:0;background:transparent;transition:transform .2s}
 .kiss:active{transform:scale(1.35)}
@@ -137,11 +140,11 @@ footer .heart{color:#f5b8c9;font-size:23px}
       <p id="sinceText" style="color:#d9dce6;margin-bottom:0">Desde el 30 de octubre de 2026</p>
     </div>
     <div class="cities">
-      <div class="city"><strong>Castellón</strong><span>Donde está<br>Carla</span></div>
-      <div class="route">♡ · · · · ♡</div>
-      <div class="city"><strong>Madrid</strong><span>Donde está<br>Daniela</span></div>
+      <div class="city"><strong>Castellón</strong><span>Carla</span></div>
+      <div class="route" aria-hidden="true">♡ · · · · ♡<span class="travel-heart">❤</span></div>
+      <div class="city"><strong>Madrid</strong><span>Daniela</span></div>
     </div>
-    <p class="intro">Dos lugares distintos, pero siempre en el mismo equipo.</p>
+    <p class="intro">Nos separan unos kilómetros, pero ninguna distancia puede con nosotras. 💗</p>
   </div>
 </section>
 
