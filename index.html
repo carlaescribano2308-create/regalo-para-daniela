@@ -40,8 +40,8 @@ h2{text-align:center;font-size:clamp(30px,5vw,47px);font-weight:normal;margin:8p
 .letter p{position:relative;font-size:17px}
 .sign{text-align:right;font-style:italic;color:#a85e78;font-size:22px}
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.photo{min-height:210px;border-radius:15px;overflow:hidden;background:linear-gradient(145deg,#34485f,#1a293e);border:1px solid #ffffff25;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;color:#e8dce2}
-.photo img{width:auto;height:auto;max-width:100%;max-height:360px;object-fit:contain;border-radius:10px;position:relative}
+.photo{min-height:210px;border-radius:15px;overflow:hidden;background:linear-gradient(145deg,#34485f,#1a293e);border:1px solid #ffffff25;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;color:#e8dce2}
+.photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
 .photo .placeholder{font:13px Arial,sans-serif;z-index:1}
 .photo:has(img:not([src=""])){color:transparent}
 .photo img:not([src=""]){z-index:2}
@@ -132,6 +132,106 @@ footer .heart{color:#f5b8c9;font-size:23px}
     <div class="kicker">Desde el 30 · 10 · 2026</div>
     <h2>El tiempo contigo ❤️</h2>
     <p class="intro">Cada día desde que empezó nuestra historia es un día que guardo con cariño.</p>
+    <div class="card counter">
+      <div class="days" id="days">—</div>
+      <small>días de nuestra historia</small>
+      <p id="sinceText" style="color:#d9dce6;margin-bottom:0">Desde el 30 de octubre de 2026</p>
+    </div>
+    <div class="cities">
+      <div class="city"><strong>Castellón</strong><span>Donde está Carla</span></div>
+      <div class="route">♡ · · · · ♡</div>
+      <div class="city"><strong>Madrid</strong><span>Donde está Daniela</span></div>
+    </div>
+    <p class="intro">Dos lugares distintos, pero siempre en el mismo equipo.</p>
+  </div>
+</section>
+
+<section id="beso">
+  <div class="section-inner kiss-area">
+    <div class="kicker">Un beso que viaja hasta Madrid</div>
+    <h2>Acércate un poquito 😘</h2>
+    <p class="intro">Pulsa el corazón para recibir un beso mío, aunque hoy no pueda dártelo en persona.</p>
+    <button class="kiss" onclick="sendKiss()" aria-label="Recibir un beso">💋</button>
+    <div id="kissMessage" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="final" style="background:radial-gradient(ellipse at center,#34445c 0,#101b2c 75%)">
+  <div class="section-inner secret">
+    <div class="kicker">Solo para ti</div>
+    <h2>Hay algo más, bb… 🎁</h2>
+    <p class="intro">He guardado una última cosita al final de este pequeño regalo.</p>
+    <button class="primary" onclick="openSecret()">Abrir mi sorpresa secreta ✨</button>
+    <div class="secret-box" id="secretBox">
+      <div style="font-size:42px">🎄❤️✨</div>
+      <h2 style="font-size:30px">La persona que me alegra los días a pesar de que a veces yo sea una persona cabezota, eres tú✨</h2>
+      <p>Si pudiera pedir un deseo esta Navidad, sería poder acortar todos los kilómetros que nos separan y abrazarte muy fuerte.</p>
+      <p>Hasta que llegue ese día, acuérdate de esto: aquí tienes a alguien que te quiere muchísimo y que está deseando seguir escribiendo nuestra historia contigo. Aunque el regalo no se va a quedar solo aquí... hay algo más, pero eso te lo daré en persona🫣🤫.</p>
+      <p style="font-size:24px;color:#f5b8c9;font-style:italic">PD: A veces, lo mejor se hace esperar JAJAJAJ.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Hecho con muchísimo amor, desde Castellón hasta Madrid.<br>
+  <span class="heart">♥</span><br>
+  Para Daniela, esta Navidad y todas las que vengan.
+</footer>
+
+<script>
+const reasons = [
+ "Porque tus mensajes pueden alegrarme el día.",
+ "Porque me encanta cómo eres.",
+ "Porque contigo puedo ser yo misma.",
+ "Porque hasta un día normal se vuelve especial.",
+ "Porque me haces reír.",
+ "Porque me encanta hablar contigo.",
+ "Porque siempre encuentro una razón para pensarte.",
+ "Porque tienes una forma única de hacerme feliz.",
+ "Porque admiro muchas cosas de ti.",
+ "Porque me encanta compartir mis días contigo.",
+ "Porque incluso desde lejos consigues sentirte cerca.",
+ "Porque hablar, hacer llamada, ver series...es mi plan favorito del día.",
+ "Porque quiero conocer cada versión de ti.",
+ "Porque me gusta imaginar todos nuestros planes.",
+ "Porque haces que la distancia merezca la pena.",
+ "Porque eres mi persona favorita para contarle cosas.",
+ "Porque me encanta aprender cosas nuevas de ti.",
+ "Porque quiero estar también en tus días difíciles.",
+ "Porque me haces querer construir recuerdos contigo.",
+ "Porque eres tú, y eso ya es muchísimo."
+];
+document.getElementById('reasons').innerHTML = reasons.map((r,i)=>`<div class="reason"><b>${String(i+1).padStart(2,'0')}</b><span>${r}</span></div>`).join('');
+
+const startDate = new Date(2026, 9, 30);
+function updateCounter(){
+  const now = new Date();
+  const diff = Math.floor((new Date(now.getFullYear(),now.getMonth(),now.getDate()) - startDate) / 86400000);
+  const days = document.getElementById('days');
+  const label = document.getElementById('sinceText');
+  if(diff >= 0){days.textContent = diff;label.textContent = diff === 0 ? "¡Hoy empieza nuestra historia!" : "Y seguimos sumando momentos juntos.";}
+  else {days.textContent = Math.abs(diff);label.textContent = "Faltan días para vuestro aniversario. Revisa la fecha si querías otra.";}
+}
+updateCounter();
+
+function sendKiss(){
+ const messages=["¡Muaaa! Un beso enorme para mi bb 😘","Te mando otro desde Castellón hasta Madrid 💋","Cierra los ojos… ahí va un abrazo y un beso ❤️","Este beso ha viajado solo para ti. ¡Te quiero!"];
+ document.getElementById('kissMessage').textContent=messages[Math.floor(Math.random()*messages.length)];
+}
+function openSecret(){
+ document.getElementById('secretBox').classList.add('show');
+ document.getElementById('secretBox').scrollIntoView({behavior:'smooth',block:'center'});
+}
+const snow=document.getElementById('snow');
+for(let i=0;i<42;i++){
+ const f=document.createElement('span');f.className='flake';f.textContent=Math.random()>.5?'❄':'•';
+ f.style.left=Math.random()*100+'%';f.style.fontSize=(8+Math.random()*13)+'px';
+ f.style.animationDuration=(7+Math.random()*13)+'s';f.style.animationDelay=(-Math.random()*18)+'s';
+ snow.appendChild(f);
+}
+</script>
+</body>
+</html>desde que empezó nuestra historia es un día que guardo con cariño.</p>
     <div class="card counter">
       <div class="days" id="days">—</div>
       <small>días de nuestra historia</small>
