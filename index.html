@@ -70,12 +70,47 @@ footer{text-align:center;padding:35px 20px 55px;color:#c4cbd7;font-size:14px}
 footer .heart{color:#f5b8c9;font-size:23px}
 @media(max-width:650px){.gallery{grid-template-columns:1fr 1fr;gap:10px}.reasons{grid-template-columns:1fr}.hero{min-height:82vh}.cities{gap:8px}.city{padding:16px 7px}}
 @media(max-width:390px){.gallery{grid-template-columns:1fr}}
+
+body.locked{overflow:hidden}
+.quiz-gate{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(ellipse at 50% 32%,#344b63 0,#1b2c43 48%,#101b2c 82%);transition:opacity .65s ease,visibility .65s}
+.quiz-gate.open{opacity:0;visibility:hidden;pointer-events:none}
+.quiz-card{width:min(520px,100%);text-align:center;background:#ffffff0d;border:1px solid #ffffff2a;border-radius:26px;padding:clamp(28px,6vw,44px);box-shadow:0 24px 60px #0006}
+.quiz-card.shake{animation:quizShake .45s ease}
+@keyframes quizShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+.quiz-kicker{color:var(--gold);font:12px Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase}
+.quiz-title{font-size:clamp(30px,7vw,42px);line-height:1.15;margin:12px 0 8px;color:#fff2e8}
+.quiz-sub{color:#d9dce6;margin:0 0 18px;font-style:italic}
+.quiz-progress{font-size:25px;letter-spacing:.35em;color:#ffffff45;margin-bottom:20px}
+.quiz-progress .on{color:var(--pink);text-shadow:0 0 12px #f5b8c9}
+.quiz-question{font-size:clamp(21px,5.4vw,26px);line-height:1.35;margin:0 0 22px;min-height:70px;display:flex;align-items:center;justify-content:center}
+.quiz-options{display:grid;gap:12px}
+.quiz-option{border:0;border-radius:999px;padding:15px 18px;background:#fff8ef;color:#293247;font-weight:bold;box-shadow:0 8px 22px #0003;transition:transform .18s,background .18s}
+.quiz-option:hover{transform:translateY(-2px);background:#ffeef4}
+.quiz-option:active{transform:scale(.98)}
+.quiz-feedback{min-height:30px;margin:18px 0 0;color:var(--pink);font-style:italic}
+.quiz-done{font-size:46px;margin:6px 0 2px;animation:quizPulse 1s ease-in-out infinite alternate}
+@keyframes quizPulse{from{transform:scale(1)}to{transform:scale(1.12)}}
+@media(prefers-reduced-motion:reduce){.quiz-card.shake,.quiz-done{animation:none}.quiz-gate{transition:none}}
 </style>
+<noscript><style>.quiz-gate{display:none}</style></noscript>
 </head>
-<body>
+<body class="locked">
 <div class="snow" id="snow" aria-hidden="true"></div>
 <div class="lights" aria-hidden="true">
   <i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i>
+</div>
+
+
+<div class="quiz-gate" id="quizGate" role="dialog" aria-modal="true" aria-labelledby="quizTitle">
+  <div class="quiz-card" id="quizCard">
+    <div class="quiz-kicker">Antes de abrir tu regalo</div>
+    <div class="quiz-title" id="quizTitle">Tres preguntitas, bb 🫣</div>
+    <p class="quiz-sub">Muy fáciles, lo prometo. Si las aciertas, se abre tu sorpresa.</p>
+    <div class="quiz-progress" id="quizProgress" aria-hidden="true"><span>♡</span><span>♡</span><span>♡</span></div>
+    <p class="quiz-question" id="quizQuestion"></p>
+    <div class="quiz-options" id="quizOptions"></div>
+    <p class="quiz-feedback" id="quizFeedback" aria-live="polite"></p>
+  </div>
 </div>
 
 <header class="hero">
@@ -231,6 +266,64 @@ for(let i=0;i<42;i++){
  f.style.animationDuration=(7+Math.random()*13)+'s';f.style.animationDelay=(-Math.random()*18)+'s';
  snow.appendChild(f);
 }
+
+const quizQuestions=[
+ {q:"¿Desde qué ciudad te mando todo mi amor?",options:["Madrid","Castellón","Valencia"],correct:1},
+ {q:"¿Qué día empezó nuestra historia?",options:["El 25 de diciembre","El 14 de febrero","El 30 de octubre"],correct:2},
+ {q:"¿Quién es mi persona favorita?",options:["Mi vecina","No tengo","La que está leyendo esto 💗"],correct:2}
+];
+const quizWrong=["Casi, bb… piensa un poquito 🫣","Uy, esa no. Tú puedes 💗","JAJAJA nooo, prueba otra vez 😘"];
+let quizStep=0;
+const quizGate=document.getElementById('quizGate');
+const quizCard=document.getElementById('quizCard');
+const quizQuestion=document.getElementById('quizQuestion');
+const quizOptions=document.getElementById('quizOptions');
+const quizFeedback=document.getElementById('quizFeedback');
+const quizProgress=document.getElementById('quizProgress');
+function quizRender(){
+ const item=quizQuestions[quizStep];
+ quizQuestion.textContent=item.q;
+ quizOptions.innerHTML='';
+ item.options.forEach((text,i)=>{
+  const b=document.createElement('button');
+  b.type='button';b.className='quiz-option';b.textContent=text;
+  b.onclick=()=>quizAnswer(i);
+  quizOptions.appendChild(b);
+ });
+ [...quizProgress.children].forEach((h,i)=>{
+  h.textContent=i<quizStep?'♥':'♡';
+  h.classList.toggle('on',i<quizStep);
+ });
+}
+function quizAnswer(i){
+ if(i!==quizQuestions[quizStep].correct){
+  quizFeedback.textContent=quizWrong[Math.floor(Math.random()*quizWrong.length)];
+  quizCard.classList.remove('shake');void quizCard.offsetWidth;quizCard.classList.add('shake');
+  return;
+ }
+ quizStep++;
+ if(quizStep<quizQuestions.length){
+  quizFeedback.textContent='¡Esa es! 💗';
+  quizRender();
+  return;
+ }
+ [...quizProgress.children].forEach(h=>{h.textContent='♥';h.classList.add('on');});
+ quizQuestion.innerHTML='<span><span class="quiz-done">🎄💗✨</span><br>Lo sabías todo, como siempre.</span>';
+ quizOptions.innerHTML='';
+ const open=document.createElement('button');
+ open.type='button';open.className='primary';open.textContent='Abrir mi regalo ✨';
+ open.onclick=quizOpen;
+ quizOptions.appendChild(open);
+ quizFeedback.textContent='Ahora sí, bb. Esto es para ti.';
+}
+function quizOpen(){
+ quizGate.classList.add('open');
+ document.body.classList.remove('locked');
+ window.scrollTo({top:0,behavior:'smooth'});
+ setTimeout(()=>quizGate.remove(),750);
+}
+if(new URLSearchParams(location.search).has('sin-preguntas')){quizOpen();}
+else{quizRender();}
 </script>
 </body>
 </html>
