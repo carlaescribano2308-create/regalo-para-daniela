@@ -113,6 +113,15 @@ body.locked{overflow:hidden}
 .luffy-note span{display:block;color:#f5b8c9;font-style:italic;margin-top:3px}
 @media(max-width:480px){.luffy-note{flex-direction:column;text-align:center;gap:8px}.straw-hat{width:72px}}
 @media(prefers-reduced-motion:reduce){.straw-hat{animation:none}}
+.liked-gift{position:relative;margin-top:28px;padding-top:24px;border-top:1px dashed #f6d99566}
+.liked-gift p{margin:0 0 14px;font-size:19px;color:#fff2e8}
+.liked-options{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.liked-options button{border:1px solid #f6d99588;border-radius:999px;padding:10px 20px;background:#ffffff12;color:#fff8ef;font-weight:bold;transition:.2s}
+.liked-options button:hover,.liked-options button:focus-visible{transform:translateY(-2px);background:#f5b8c933;outline:none}
+#likedMessage{min-height:28px;margin:14px 0 0;color:var(--pink);font-style:italic}
+.liked-heart{position:absolute;left:50%;top:58%;pointer-events:none;animation:likedHeart 1.4s ease-out forwards}
+@keyframes likedHeart{to{transform:translate(var(--x),-110px) rotate(var(--r));opacity:0}}
+@media(prefers-reduced-motion:reduce){.liked-heart{display:none}.liked-options button{transition:none}}
 
 /* Portada: regalo gigante */
 .gift-cover{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 20px calc(28px + env(safe-area-inset-bottom));overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#3a526e 0,#1d3046 45%,#0d1727 82%);transition:opacity .7s ease,visibility .7s}
@@ -297,6 +306,14 @@ body.locked{overflow:hidden}
         </svg>
         <p><strong>Si Luffy puede cruzar el Grand Line, yo puedo llegar hasta Madrid. 🏴‍☠️</strong><span>Sin barco, pero con wifi y mucho empeño. 😤</span></p>
       </div>
+      <div class="liked-gift" id="likedGift">
+        <p>¿Te ha gustado, bb?</p>
+        <div class="liked-options">
+          <button type="button" onclick="likedGift()">Sí</button>
+          <button type="button" onclick="likedGift()">Muchísimo</button>
+        </div>
+        <p id="likedMessage" aria-live="polite"></p>
+      </div>
 
     </div>
   </div>
@@ -358,6 +375,20 @@ function sendKiss(){
 function openSecret(){
  document.getElementById('secretBox').classList.add('show');
  document.getElementById('secretBox').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function likedGift(){
+ const box=document.getElementById('likedGift');
+ document.getElementById('likedMessage').textContent='Respuesta correcta. Ya sabía yo que tenías buen gusto 😌💗';
+ for(let i=0;i<14;i++){
+  const heart=document.createElement('span');
+  heart.className='liked-heart';
+  heart.textContent=Math.random()>.5?'💗':'✨';
+  heart.style.setProperty('--x',((Math.random()*220)-110)+'px');
+  heart.style.setProperty('--r',((Math.random()*70)-35)+'deg');
+  heart.style.fontSize=(16+Math.random()*14)+'px';
+  box.appendChild(heart);
+  setTimeout(()=>heart.remove(),1500);
+ }
 }
 const snow=document.getElementById('snow');
 for(let i=0;i<42;i++){
