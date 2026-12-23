@@ -148,6 +148,10 @@ body.locked{overflow:hidden}
 .gift-knot{position:absolute;left:50%;top:48%;width:19%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff0bd,#eecf82 58%,#c99f45);box-shadow:0 8px 20px #0006;z-index:2}
 .gift-tag{position:absolute;right:3%;bottom:39%;z-index:5;transform:rotate(9deg);background:#fff8ef;color:#9c5570;border-radius:6px;padding:7px 12px;font-size:clamp(14px,4vw,18px);font-style:italic;box-shadow:0 10px 24px #0005}
 .gift-tag:before{content:"";position:absolute;left:8px;top:50%;width:7px;height:7px;border-radius:50%;background:#d9b7c2;transform:translateY(-50%)}
+.luffy-peek{position:absolute;left:-10%;top:-17%;width:43%;z-index:2;pointer-events:none;filter:drop-shadow(0 12px 16px #0006);animation:luffyPeek 2.4s ease-in-out infinite alternate;transition:transform .85s cubic-bezier(.2,.8,.25,1)}
+.luffy-peek svg{display:block;width:100%;height:auto;overflow:visible}
+@keyframes luffyPeek{from{transform:translateY(4px) rotate(-3deg)}to{transform:translateY(-6px) rotate(2deg)}}
+.gift-cover.opening .luffy-peek{animation:none;transform:translateY(-42px) rotate(-7deg)}
 .cover-hearts{position:absolute;left:50%;bottom:66%;z-index:6;pointer-events:none}
 .cover-hearts span{position:absolute;left:0;bottom:0;color:var(--pink);font-size:28px;opacity:0;text-shadow:0 0 14px #f5b8c9}
 .gift-cover.opening .giant-gift{animation:none}
@@ -164,7 +168,7 @@ body.locked{overflow:hidden}
 @keyframes coverHint{from{opacity:.55;transform:translateY(0)}to{opacity:1;transform:translateY(-3px)}}
 .cover-route{margin-top:16px;color:var(--gold);font-size:17px}
 @media(max-height:700px){.giant-gift{width:min(62vw,300px);height:min(52vw,255px);margin-top:14px}.cover-title{font-size:clamp(32px,9vw,46px)}.cover-route{display:none}}
-@media(prefers-reduced-motion:reduce){.giant-gift,.cover-hint{animation:none}.gift-cover,.gift-lid,.gift-bow{transition:none}.gift-cover.opening .cover-hearts span{animation:none}}
+@media(prefers-reduced-motion:reduce){.giant-gift,.cover-hint,.luffy-peek{animation:none}.gift-cover,.gift-lid,.gift-bow,.luffy-peek{transition:none}.gift-cover.opening .cover-hearts span{animation:none}}
 </style>
 <noscript><style>.quiz-gate,.gift-cover{display:none}</style></noscript>
 </head>
@@ -182,6 +186,31 @@ body.locked{overflow:hidden}
   <p class="cover-sub">No cabe en una caja… bueno, casi. JAJAJA</p>
   <button class="giant-gift" id="giantGift" type="button" aria-label="Tocar el regalo gigante para abrirlo">
     <span class="gift-glow" aria-hidden="true"></span>
+    <span class="luffy-peek" aria-hidden="true">
+      <svg viewBox="0 0 190 195" role="img" aria-label="Luffy asomando detrás del regalo">
+        <path d="M126 112 C148 92 158 72 160 48" fill="none" stroke="#f2c29b" stroke-width="17" stroke-linecap="round"/>
+        <circle cx="162" cy="42" r="14" fill="#f2c29b" stroke="#8a5638" stroke-width="3"/>
+        <path d="M154 31 L148 17 M163 29 L163 13 M172 33 L180 20" stroke="#8a5638" stroke-width="4" stroke-linecap="round"/>
+        <path d="M38 195 C42 158 58 140 84 140 C112 140 128 160 132 195 Z" fill="#d94f4f" stroke="#8f2f35" stroke-width="4"/>
+        <path d="M68 146 L84 176 L101 146 L94 195 L75 195 Z" fill="#f2c29b"/>
+        <circle cx="36" cy="98" r="11" fill="#f2c29b" stroke="#8a5638" stroke-width="3"/>
+        <circle cx="132" cy="98" r="11" fill="#f2c29b" stroke="#8a5638" stroke-width="3"/>
+        <ellipse cx="84" cy="98" rx="50" ry="47" fill="#f6c79f" stroke="#8a5638" stroke-width="3"/>
+        <path d="M36 88 L28 66 L46 76 L43 54 L60 68 L66 46 L79 64 L92 45 L99 65 L115 52 L113 74 L130 64 L124 88 L116 72 L104 82 L96 68 L84 80 L72 67 L61 82 L49 70 Z" fill="#25202a"/>
+        <ellipse cx="84" cy="52" rx="76" ry="19" fill="#e8c877" stroke="#b98a3e" stroke-width="4"/>
+        <path d="M43 50 C48 16 120 16 125 50 Q84 62 43 50 Z" fill="#f0d48a" stroke="#b98a3e" stroke-width="4"/>
+        <path d="M45 39 Q84 51 123 39 L125 50 Q84 62 43 50 Z" fill="#d94f4f"/>
+        <path d="M52 91 Q61 85 70 91 M98 91 Q107 85 116 91" fill="none" stroke="#35251f" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="61" cy="101" r="5" fill="#25202a"/>
+        <circle cx="107" cy="101" r="5" fill="#25202a"/>
+        <path d="M83 105 Q88 111 83 115" fill="none" stroke="#a96b45" stroke-width="3" stroke-linecap="round"/>
+        <path d="M108 116 L120 128 M120 116 L108 128" stroke="#a96b45" stroke-width="3" stroke-linecap="round"/>
+        <path d="M52 121 Q84 151 116 121 Q110 145 84 146 Q58 145 52 121 Z" fill="#fff8ef" stroke="#8a5638" stroke-width="3"/>
+        <path d="M68 132 L68 142 M84 136 L84 146 M100 132 L100 142" stroke="#d8b7a3" stroke-width="2"/>
+        <ellipse cx="48" cy="119" rx="9" ry="5" fill="#f5a9a9" opacity=".65"/>
+        <ellipse cx="122" cy="119" rx="9" ry="5" fill="#f5a9a9" opacity=".65"/>
+      </svg>
+    </span>
     <span class="gift-bow" aria-hidden="true"><span class="gift-knot"></span></span>
     <span class="gift-lid" aria-hidden="true"></span>
     <span class="gift-box" aria-hidden="true"></span>
