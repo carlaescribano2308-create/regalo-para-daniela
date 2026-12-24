@@ -499,38 +499,22 @@ else{quizRender();}
 })();
 </script>
 
-<button id="song-btn" type="button" aria-label="Reproducir una canción de Navidad" style="position:fixed;left:14px;bottom:14px;z-index:9998;border:2px solid #f6d995;background:#1b2440ee;color:#fff;border-radius:999px;padding:10px 14px;font-size:15px;box-shadow:0 10px 26px #0008;cursor:pointer">🎵 Una canción para ti</button>
+
+<div id="song-box" style="position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-direction:column;gap:8px;align-items:flex-start">
+  <div id="song-player" style="display:none;width:min(240px,72vw);aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:2px solid #f6d995;box-shadow:0 12px 30px #0009;background:#000"></div>
+  <button id="song-btn" type="button" aria-label="Reproducir Snowman de Sia" style="border:2px solid #f6d995;background:#1b2440ee;color:#fff;border-radius:999px;padding:10px 14px;font-size:15px;box-shadow:0 10px 26px #0008;cursor:pointer">🎵 Una canción para ti: Snowman</button>
+</div>
 <script>
 (function(){
-  var btn=document.getElementById('song-btn'),ctx=null,timer=null,playing=false,step=0;
-  // Jingle Bells (melodía tradicional) con campanitas
-  var N={C:523.25,D:587.33,E:659.25,F:698.46,G:783.99,A:880,B:987.77,C5:1046.5};
-  var seq=[['E',1],['E',1],['E',2],['E',1],['E',1],['E',2],['E',1],['G',1],['C',1.5],['D',.5],['E',4],
-           ['F',1],['F',1],['F',1.5],['F',.5],['F',1],['E',1],['E',.5],['E',.5],['E',1],['D',1],['D',1],['E',1],['D',2],['G',2],
-           ['E',1],['E',1],['E',2],['E',1],['E',1],['E',2],['E',1],['G',1],['C',1.5],['D',.5],['E',4],
-           ['F',1],['F',1],['F',1.5],['F',.5],['F',1],['E',1],['E',.5],['E',.5],['G',1],['G',1],['F',1],['D',1],['C',4]];
-  var beat=340;
-  function note(freq,dur){
-    var t=ctx.currentTime,o=ctx.createOscillator(),o2=ctx.createOscillator(),g=ctx.createGain();
-    o.type='sine';o.frequency.value=freq;o2.type='sine';o2.frequency.value=freq*2;
-    var g2=ctx.createGain();g2.gain.value=.25;
-    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.22,t+.015);
-    g.gain.exponentialRampToValueAtTime(.001,t+Math.max(.35,dur/1000*.95));
-    o.connect(g);o2.connect(g2);g2.connect(g);g.connect(ctx.destination);
-    o.start(t);o2.start(t);o.stop(t+dur/1000+.1);o2.stop(t+dur/1000+.1);
-  }
-  function playStep(){
-    if(!playing)return;
-    var item=seq[step%seq.length];step++;
-    note(N[item[0]],item[1]*beat);
-    timer=setTimeout(playStep,item[1]*beat);
-  }
+  var btn=document.getElementById('song-btn'),player=document.getElementById('song-player'),on=false;
   btn.addEventListener('click',function(){
-    if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();
-    if(ctx.state==='suspended')ctx.resume();
-    playing=!playing;
-    btn.textContent=playing?'⏸️ Pausar la canción':'🎵 Una canción para ti';
-    if(playing)playStep();else clearTimeout(timer);
+    on=!on;
+    if(on){
+      player.innerHTML='<iframe width="100%" height="100%" src="https://www.youtube-nocookie.com/embed/gset79KMmt0?autoplay=1&loop=1&playlist=gset79KMmt0&rel=0" title="Sia - Snowman" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+      player.style.display='block';btn.textContent='⏸️ Pausar Snowman';
+    }else{
+      player.innerHTML='';player.style.display='none';btn.textContent='🎵 Una canción para ti: Snowman';
+    }
   });
 })();
 </script>
