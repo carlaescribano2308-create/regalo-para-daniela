@@ -282,7 +282,7 @@ body.locked{overflow:hidden}
   <div class="section-inner kiss-area">
     <div class="kicker">Un beso que viaja hasta Madrid</div>
     <h2>Acércate un poquito 😘</h2>
-    <p class="intro">Pulsa el corazón para recibir un beso mío, aunque hoy no pueda dártelo en persona.</p>
+    <p class="intro">Pulsa los labios para recibir un beso mío, aunque hoy no pueda dártelo en persona.</p>
     <button class="kiss" onclick="sendKiss()" aria-label="Recibir un beso">💋</button>
     <div id="kissMessage" aria-live="polite"></div>
   </div>
@@ -338,7 +338,7 @@ const reasons = [
  "Porque admiro muchas cosas de ti.",
  "Porque me encanta compartir mis días contigo.",
  "Porque incluso desde lejos consigues sentirte cerca.",
- "Porque hablar, hacer llamada, ver series...es mi plan favorito del día.",
+ "Porque hablar, hacer llamada, ver series... es mi plan favorito del día.",
  "Porque quiero conocer cada versión de ti.",
  "Porque me gusta imaginar todos nuestros planes.",
  "Porque haces que la distancia merezca la pena.",
@@ -474,6 +474,29 @@ function coverOpen(){
 giantGift.addEventListener('click',coverOpen);
 if(new URLSearchParams(location.search).has('sin-preguntas')){giftCover.remove();quizOpen();}
 else{quizRender();}
+</script>
+
+<div id="photo-lightbox" role="dialog" aria-label="Foto grande" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(5,8,20,.94);align-items:center;justify-content:center;padding:20px;box-sizing:border-box">
+  <button id="photo-lightbox-close" aria-label="Cerrar foto" style="position:absolute;top:14px;right:16px;width:44px;height:44px;border-radius:50%;border:2px solid #f6d995;background:#1b2440;color:#fff;font-size:24px;line-height:1;cursor:pointer">×</button>
+  <img id="photo-lightbox-img" alt="Foto grande" style="max-width:100%;max-height:92vh;border-radius:16px;border:2px solid #f6d99588;box-shadow:0 18px 50px #000a">
+</div>
+<script>
+(function(){
+  var box=document.getElementById('photo-lightbox'),img=document.getElementById('photo-lightbox-img');
+  function close(){box.style.display='none';img.removeAttribute('src');document.body.style.overflow='';}
+  document.querySelectorAll('.tree-photo').forEach(function(el){
+    el.removeAttribute('onclick');
+    el.addEventListener('click',function(ev){
+      ev.preventDefault();
+      var inner=el.querySelector('img');
+      img.src=(el.tagName==='A'&&el.getAttribute('href'))?el.getAttribute('href'):inner.src;
+      box.style.display='flex';document.body.style.overflow='hidden';
+    });
+  });
+  document.getElementById('photo-lightbox-close').addEventListener('click',close);
+  box.addEventListener('click',function(ev){if(ev.target===box)close();});
+  document.addEventListener('keydown',function(ev){if(ev.key==='Escape')close();});
+})();
 </script>
 </body>
 </html>
