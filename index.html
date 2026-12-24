@@ -250,6 +250,31 @@ body.locked{overflow:hidden}
   </div>
 </section>
 
+
+<section id="cancion">
+  <div class="section-inner" style="text-align:center">
+    <div class="kicker">Para escucharla pensando en nosotras</div>
+    <h2>Una canción de Navidad para ti 🎵</h2>
+    <p class="intro">Snowman, de Sia ⛄ Dale al play, bb.</p>
+    <div id="song-player" style="display:none;width:min(420px,92vw);aspect-ratio:16/9;margin:18px auto;border-radius:16px;overflow:hidden;border:2px solid #f6d995;box-shadow:0 12px 30px #0009;background:#000"></div>
+    <button id="song-btn" type="button" aria-label="Reproducir Snowman de Sia" style="border:2px solid #f6d995;background:#1b2440;color:#fff;border-radius:999px;padding:12px 20px;font-size:16px;box-shadow:0 10px 26px #0008;cursor:pointer">🎵 Escuchar Snowman</button>
+  </div>
+</section>
+<script>
+(function(){
+  var btn=document.getElementById('song-btn'),player=document.getElementById('song-player'),on=false;
+  btn.addEventListener('click',function(){
+    on=!on;
+    if(on){
+      player.innerHTML='<iframe width="100%" height="100%" src="https://www.youtube-nocookie.com/embed/gset79KMmt0?autoplay=1&loop=1&playlist=gset79KMmt0&rel=0" title="Sia - Snowman" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+      player.style.display='block';btn.textContent='⏸️ Pausar Snowman';
+    }else{
+      player.innerHTML='';player.style.display='none';btn.textContent='🎵 Escuchar Snowman';
+    }
+  });
+})();
+</script>
+
 <section id="razones">
   <div class="section-inner">
     <div class="kicker">Podría escribir infinitas</div>
@@ -500,23 +525,5 @@ else{quizRender();}
 </script>
 
 
-<div id="song-box" style="position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-direction:column;gap:8px;align-items:flex-start">
-  <div id="song-player" style="display:none;width:min(240px,72vw);aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:2px solid #f6d995;box-shadow:0 12px 30px #0009;background:#000"></div>
-  <button id="song-btn" type="button" aria-label="Reproducir Snowman de Sia" style="border:2px solid #f6d995;background:#1b2440ee;color:#fff;border-radius:999px;padding:10px 14px;font-size:15px;box-shadow:0 10px 26px #0008;cursor:pointer">🎵 Una canción para ti: Snowman</button>
-</div>
-<script>
-(function(){
-  var btn=document.getElementById('song-btn'),player=document.getElementById('song-player'),on=false;
-  btn.addEventListener('click',function(){
-    on=!on;
-    if(on){
-      player.innerHTML='<iframe width="100%" height="100%" src="https://www.youtube-nocookie.com/embed/gset79KMmt0?autoplay=1&loop=1&playlist=gset79KMmt0&rel=0" title="Sia - Snowman" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
-      player.style.display='block';btn.textContent='⏸️ Pausar Snowman';
-    }else{
-      player.innerHTML='';player.style.display='none';btn.textContent='🎵 Una canción para ti: Snowman';
-    }
-  });
-})();
-</script>
 </body>
 </html>
